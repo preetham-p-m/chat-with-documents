@@ -2,7 +2,6 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { Router } from 'express';
 import multer from 'multer';
-import { fileTypeFromBuffer } from 'file-type';
 import { DocumentDTO, DocumentVersionDTO } from '@docchat/shared';
 import { config } from '../config';
 import { pool, withTransaction } from '../db/pool';
@@ -33,6 +32,7 @@ async function detectAndValidateFile(
   }
 
   const ext = path.extname(originalFilename).toLowerCase();
+  const { fileTypeFromBuffer } = await import('file-type');
   const detected = await fileTypeFromBuffer(buffer);
 
   if (detected) {
