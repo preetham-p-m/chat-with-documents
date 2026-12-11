@@ -1,0 +1,10 @@
+node_modules/
+.next/
+dist/
+build/
+.env
+data/
+apps/parser/.venv/
+apps/parser/__pycache__/
+*.tsbuildinfo
+.DS_Store
